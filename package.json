@@ -1,0 +1,52 @@
+{
+  "name": "agent-skill-kit",
+  "version": "0.1.1",
+  "description": "Reusable task packs and workflow skills for AI coding agents.",
+  "keywords": [
+    "ai-agent",
+    "ai-coding",
+    "claude-code",
+    "codex",
+    "cursor",
+    "developer-tools",
+    "cli",
+    "typescript",
+    "prompt-engineering",
+    "workflow"
+  ],
+  "homepage": "https://github.com/stephenywilson/AgentSkillKit#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stephenywilson/AgentSkillKit.git"
+  },
+  "license": "Apache-2.0",
+  "author": "Catalayer AI",
+  "bin": {
+    "agent-skill-kit": "./dist/cli.js"
+  },
+  "files": [
+    "dist/",
+    "skills/",
+    "docs/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc && npm run postbuild",
+    "postbuild": "chmod +x dist/cli.js",
+    "typecheck": "tsc --noEmit",
+    "smoke": "bash scripts/smoke-test.sh"
+  },
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "typescript": "^5.4.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
