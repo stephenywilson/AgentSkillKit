@@ -38,8 +38,8 @@ $CLI --help > /dev/null 2>&1 \
 # ---------------------------------------------------------------
 section "Version"
 VERSION_OUT=$($CLI --version 2>&1 || true)
-echo "$VERSION_OUT" | grep -q "0.1.1" \
-  && pass "--version shows 0.1.1" \
+echo "$VERSION_OUT" | grep -q "0.2.0" \
+  && pass "--version shows 0.2.0" \
   || fail "--version output unexpected: $VERSION_OUT"
 
 # ---------------------------------------------------------------
@@ -89,7 +89,7 @@ section "Use — variable substitution"
 USE_OUT=$($CLI use github-release-polish \
   --var project_path=/tmp/example \
   --var repo_url=https://github.com/example/repo \
-  --var version=0.1.1 2>/dev/null)
+  --var version=0.2.0 2>/dev/null)
 
 echo "$USE_OUT" | grep -q "/tmp/example" \
   && pass "use renders project_path correctly" \
@@ -99,7 +99,7 @@ echo "$USE_OUT" | grep -q "https://github.com/example/repo" \
   && pass "use renders repo_url correctly" \
   || fail "use did not substitute repo_url"
 
-echo "$USE_OUT" | grep -q "0.1.1" \
+echo "$USE_OUT" | grep -q "0.2.0" \
   && pass "use renders version correctly" \
   || fail "use did not substitute version"
 
@@ -234,6 +234,55 @@ echo "$OVERRIDE_SHOW" | grep -q "Local README Audit Override" \
   || fail "show did not resolve to local override"
 
 cd "$PROJECT_ROOT"
+
+# ---------------------------------------------------------------
+section "SKILL.md skills — list visibility"
+SKILLMD_LIST=$($CLI list 2>&1)
+
+for skill_id in repo-public-release-audit bug-fix-loop security-secret-scan chrome-extension-qa ai-code-review npm-package-release-check github-readme-polish x-launch-post; do
+  echo "$SKILLMD_LIST" | grep -q "$skill_id" \
+    && pass "list shows SKILL.md skill: $skill_id" \
+    || fail "list missing SKILL.md skill: $skill_id"
+done
+
+echo "$SKILLMD_LIST" | grep -qi "skill.md" \
+  && pass "list shows skill.md format column" \
+  || fail "list does not show skill.md format"
+
+echo "$SKILLMD_LIST" | grep -qi "format" \
+  && pass "list shows FORMAT column header" \
+  || fail "list missing FORMAT column header"
+
+# ---------------------------------------------------------------
+section "SKILL.md skills — validate"
+SKILLMD_VALIDATE=$($CLI validate 2>&1)
+
+echo "$SKILLMD_VALIDATE" | grep -q "SKILL.md" \
+  && pass "validate reports SKILL.md section" \
+  || fail "validate does not mention SKILL.md"
+
+# Count SKILL.md lines with ✓ — expect at least 8
+SKILLMD_PASS_COUNT=$(echo "$SKILLMD_VALIDATE" | grep -c "SKILL.md$" || true)
+[ "$SKILLMD_PASS_COUNT" -ge 8 ] \
+  && pass "validate passes all 8 SKILL.md skills ($SKILLMD_PASS_COUNT found)" \
+  || fail "validate shows fewer SKILL.md passes than expected (found $SKILLMD_PASS_COUNT)"
+
+# ---------------------------------------------------------------
+section "SKILL.md skills — show and use"
+SKILLMD_SHOW=$($CLI show bug-fix-loop 2>&1)
+echo "$SKILLMD_SHOW" | grep -q "Bug Fix Loop" \
+  && pass "show bug-fix-loop shows title" \
+  || fail "show bug-fix-loop missing title"
+
+echo "$SKILLMD_SHOW" | grep -qi "skill.md\|skill-md" \
+  && pass "show bug-fix-loop indicates skill.md format" \
+  || fail "show bug-fix-loop does not indicate format"
+
+# use should render SKILL.md body with variable substitution
+SKILLMD_USE=$($CLI use security-secret-scan --var project_path=/tmp/sec-test 2>/dev/null)
+echo "$SKILLMD_USE" | grep -q "/tmp/sec-test" \
+  && pass "use security-secret-scan renders project_path correctly" \
+  || fail "use security-secret-scan did not substitute project_path"
 
 # ---------------------------------------------------------------
 # Privacy scan targets src/, docs/, README.md, package.json, tsconfig.json,

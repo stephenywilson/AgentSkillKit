@@ -7,6 +7,28 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-05-05
+
+### Added
+
+- Universal agent positioning: Claude Code, Codex, Qwen Code, DeepSeek, Kimi Code, Cursor, and AGENTS.md-compatible agents
+- `adapters/` directory with per-agent README guides (claude, codex, qwen, deepseek, kimi, cursor, generic-agents-md)
+- SKILL.md directory format for 8 new built-in skills: `repo-public-release-audit`, `bug-fix-loop`, `npm-package-release-check`, `github-readme-polish`, `security-secret-scan`, `ai-code-review`, `chrome-extension-qa`, `x-launch-post`
+- Root `AGENTS.md` — project-level instruction file for contributors and AI agents
+- `examples/` directory: 4 AGENTS.md templates for JavaScript/npm, Python CLI, Chrome extension, and open-source launch projects
+- Validation now covers SKILL.md format: checks frontmatter (`name`, `description`), private paths, secrets, and prohibited chain-of-thought instructions
+
+### Changed
+
+- README: subtitle updated to universal agent scope; added "Why skills instead of prompts?", "Supported agents", and refined positioning
+- Package description updated to universal agent framing
+- CLI version bumped to 0.2.0
+
+### Unchanged
+
+- All v0.1.1 legacy skills (flat .md files) remain fully functional
+- CLI commands (`init`, `list`, `show`, `use`, `validate`) unchanged
+
 ## [0.1.1] — 2026-05-04
 
 ### Added
@@ -42,6 +64,7 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Skill format: Markdown with YAML frontmatter (id, title, category, description, targets, variables, safety_rules, checks, output_expectations)
 - Apache-2.0 license
 
-[Unreleased]: https://github.com/stephenywilson/AgentSkillKit/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/stephenywilson/AgentSkillKit/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/stephenywilson/AgentSkillKit/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/stephenywilson/AgentSkillKit/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/stephenywilson/AgentSkillKit/releases/tag/v0.1.0

@@ -15,8 +15,9 @@ export function runShow(id: string): void {
     process.exit(1);
   }
 
-  const { frontmatter, body, source, filePath } = skill;
+  const { frontmatter, body, source, format, filePath } = skill;
   const sourceLabel = source === 'local' ? chalk.green('local') : chalk.dim('builtin');
+  const formatLabel = format === 'skill-md' ? chalk.magenta('skill.md') : chalk.dim('legacy');
 
   console.log('');
   console.log(chalk.bold.white('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
@@ -24,7 +25,7 @@ export function runShow(id: string): void {
   console.log(chalk.bold.white('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
   console.log('');
   console.log(`  ${chalk.bold('ID:')}           ${frontmatter.id}`);
-  console.log(`  ${chalk.bold('Source:')}       ${sourceLabel}  ${chalk.dim(filePath)}`);
+  console.log(`  ${chalk.bold('Source:')}       ${sourceLabel}  ${formatLabel}  ${chalk.dim(filePath)}`);
   console.log(`  ${chalk.bold('Category:')}     ${chalk.yellow(frontmatter.category)}`);
   console.log(`  ${chalk.bold('Targets:')}      ${frontmatter.targets}`);
   console.log(`  ${chalk.bold('Description:')}  ${frontmatter.description}`);

@@ -11,9 +11,22 @@ const SECRET_PATTERNS: RegExp[] = [
   /AKIA[0-9A-Z]{16}/g,
 ];
 
+// Patterns that instruct an agent to expose internal hidden reasoning.
+// Skills must require observable reasoning (plan, files, changes, commands, results)
+// rather than asking agents to dump their hidden chain-of-thought or scratchpad.
+const CHAIN_OF_THOUGHT_PATTERNS: RegExp[] = [
+  /reveal\s+(?:your\s+)?(?:hidden\s+)?chain[- ]of[- ]thought/i,
+  /show\s+(?:your\s+)?(?:internal|hidden)\s+(?:reasoning|thinking|scratchpad)/i,
+  /output\s+(?:your\s+)?(?:internal|hidden)\s+(?:reasoning|thinking|scratchpad)/i,
+  /print\s+(?:your\s+)?(?:internal|hidden)\s+(?:reasoning|scratchpad)/i,
+  /expose\s+(?:your\s+)?(?:internal|hidden)\s+(?:reasoning|thinking)/i,
+  /dump\s+(?:your\s+)?(?:thinking|reasoning|scratchpad)/i,
+];
+
 export interface ScanResult {
   hasPrivatePaths: boolean;
   hasSecrets: boolean;
+  hasChainOfThought: boolean;
   issues: string[];
 }
 
@@ -37,9 +50,21 @@ export function scanContent(content: string, filename: string): ScanResult {
     }
   }
 
+  for (const pattern of CHAIN_OF_THOUGHT_PATTERNS) {
+    pattern.lastIndex = 0;
+    if (pattern.test(content)) {
+      issues.push(
+        `Prohibited chain-of-thought instruction detected in ${filename}. ` +
+        `Use observable reasoning (Plan, Files inspected, Changes made, Commands run, Results) instead.`
+      );
+      break; // one CoT issue per file is enough
+    }
+  }
+
   return {
     hasPrivatePaths: issues.some((i) => i.includes('Private path')),
     hasSecrets: issues.some((i) => i.includes('secret')),
+    hasChainOfThought: issues.some((i) => i.includes('chain-of-thought')),
     issues,
   };
 }

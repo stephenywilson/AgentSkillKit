@@ -16,46 +16,60 @@ export function runList(): void {
   }
 
   const idW = Math.max(4, ...skills.map((s) => s.frontmatter.id.length));
+  const fmtW = 8;   // "skill.md" is 8 chars
+  const srcW = 7;   // "builtin" is 7 chars
   const catW = Math.max(8, ...skills.map((s) => s.frontmatter.category.length));
   const titleW = Math.max(5, ...skills.map((s) => s.frontmatter.title.length));
-  const sourceW = 7;
 
   const pad = (s: string, w: number) => s.padEnd(w);
 
   console.log('');
   console.log(
     chalk.bold(pad('ID', idW)) + '  ' +
-    chalk.bold(pad('SOURCE', sourceW)) + '  ' +
+    chalk.bold(pad('FORMAT', fmtW)) + '  ' +
+    chalk.bold(pad('SOURCE', srcW)) + '  ' +
     chalk.bold(pad('CATEGORY', catW)) + '  ' +
     chalk.bold(pad('TITLE', titleW)) + '  ' +
     chalk.bold('DESCRIPTION')
   );
-  console.log(chalk.dim('─'.repeat(idW + sourceW + catW + titleW + 46)));
+  console.log(chalk.dim('─'.repeat(idW + fmtW + srcW + catW + titleW + 54)));
 
   for (const skill of skills) {
     const { id, category, title, description } = skill.frontmatter;
-    const desc = description.length > 56 ? description.slice(0, 56) + '…' : description;
-    const sourceColored = skill.source === 'local'
-      ? chalk.green(pad('local', sourceW))
-      : chalk.dim(pad('builtin', sourceW));
+    const desc = description.length > 54 ? description.slice(0, 54) + '…' : description;
+
+    const fmtStr = skill.format === 'skill-md' ? 'skill.md' : 'legacy';
+    const fmtColored = skill.format === 'skill-md'
+      ? chalk.magenta(pad(fmtStr, fmtW))
+      : chalk.dim(pad(fmtStr, fmtW));
+
+    const srcColored = skill.source === 'local'
+      ? chalk.green(pad(skill.source, srcW))
+      : chalk.dim(pad(skill.source, srcW));
+
     console.log(
       chalk.cyan(pad(id, idW)) + '  ' +
-      sourceColored + '  ' +
+      fmtColored + '  ' +
+      srcColored + '  ' +
       chalk.yellow(pad(category, catW)) + '  ' +
       pad(title, titleW) + '  ' +
       chalk.dim(desc)
     );
   }
 
-  const builtinCount = skills.filter((s) => s.source === 'builtin').length;
+  const legacyCount = skills.filter((s) => s.format === 'legacy').length;
+  const skillMdCount = skills.filter((s) => s.format === 'skill-md').length;
   const localCount = skills.filter((s) => s.source === 'local').length;
 
+  const parts: string[] = [];
+  if (legacyCount > 0) parts.push(`${legacyCount} legacy`);
+  if (skillMdCount > 0) parts.push(`${skillMdCount} skill.md`);
+  if (localCount > 0) parts.push(`${localCount} local`);
+  const summary = parts.join(', ');
+
   console.log('');
-  const summary = localCount > 0
-    ? `${skills.length} skills (${builtinCount} built-in, ${localCount} local)`
-    : `${skills.length} built-in skills`;
   console.log(
-    chalk.dim(`${summary}  ·  agent-skill-kit show <id>  ·  agent-skill-kit use <id>`)
+    chalk.dim(`${skills.length} skills (${summary})  ·  agent-skill-kit show <id>  ·  agent-skill-kit use <id>`)
   );
   console.log('');
 }

@@ -1,6 +1,6 @@
 {
   "name": "agent-skill-kit",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Reusable task packs and workflow skills for AI coding agents.",
   "keywords": [
     "ai-agent",
@@ -27,7 +27,10 @@
   "files": [
     "dist/",
     "skills/",
+    "adapters/",
+    "examples/",
     "docs/",
+    "AGENTS.md",
     "README.md",
     "LICENSE",
     "CHANGELOG.md"

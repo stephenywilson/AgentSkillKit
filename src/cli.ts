@@ -11,8 +11,8 @@ const program = new Command();
 
 program
   .name('agent-skill-kit')
-  .description('Reusable task packs and workflow skills for AI coding agents.')
-  .version('0.1.1', '-v, --version', 'output the current version');
+  .description('Universal workflow skills for Claude Code, Codex, Qwen Code, DeepSeek, Kimi, Cursor, and AI coding agents.')
+  .version('0.2.0', '-v, --version', 'output the current version');
 
 program
   .command('init')
